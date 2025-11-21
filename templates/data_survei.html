@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="gizilens-layout-container">
+        <div class="gizilens-content-area">
+            <h1 class="gizilens-main-title">Data Survei Gizi</h1>
+
+            <div class="survei-filter-area">
+                <div class="filter-group">
+                    <label for="rentang">Rentang Tanggal</label>
+                    <select id="rentang" class="survei-input">
+                        <option>7 Hari Terakhir</option>
+                        <option>Hari Ini</option>
+                        <option>30 Hari Terakhir</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="wilayah">Filter Wilayah</label>
+                    <input type="text" id="wilayah" placeholder="Filter Wilayah" class="survei-input" value="madiun">
+                </div>
+
+                <div class="filter-actions">
+                    <button class="btn btn-primary"><i class="fas fa-search"></i> Cari</button>
+                    <button class="btn btn-secondary"><i class="fas fa-redo"></i> Reset</button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>NIK</th>
+                            <th>Tanggal</th>
+                            <th>Wilayah</th>
+                            <th>Kader</th>
+                            <th>Kalori</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in data %}
+                        <tr>
+                            <td data-label="NIK">{{ item.nik }}</td>
+                            <td data-label="Tanggal">{{ item.date }}</td>
+                            <td data-label="Wilayah">{{ item.wilayah }}</td>
+                            <td data-label="Kader">{{ item.kader }}</td>
+                            <td data-label="Kalori">{{ item.kalori }}</td>
+                            <td data-label="Aksi">
+                                <a href="#" class="action-btn view-btn"><i class="fas fa-eye"></i></a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+        </div>
+    </div>
+</body>
+</html>
