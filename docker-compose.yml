@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  # 1. FRONTEND (React)
+  frontend:
+    build:
+      # Mundur dari C:\backend101 ke C:\ lalu masuk ke folder Front End...
+      context: ../Front End/Gizilens/gizilens
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      # Hot Reload: Agar edit kodingan di laptop langsung berubah di browser
+      - ../Front End/Gizilens/gizilens/src:/app/src
+    stdin_open: true  # Wajib buat React biar gak langsung close
+    tty: true
+    depends_on:
+      - backend
+
+  # 2. BACKEND (Flask)
+  backend:
+    build: .
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db_mysql
+    volumes:
+      - .:/app
+    environment:
+      # Koneksi ke Database (nama host = db_mysql)
+      - DATABASE_URL=mysql+pymysql://root:password123@db_mysql/backend
+      - SECRET_KEY=supersecretkey
+      - FLASK_DEBUG=1
+
+  # 3. DATABASE (MySQL)
+  db_mysql:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: password123
+      MYSQL_DATABASE: backend
+    ports:
+      - "3307:3306" # Port Laptop 3307 -> Port Docker 3306
+    volumes:
+      - mysql_gizi_data:/var/lib/mysql
+
+  # 4. PHPMYADMIN (GUI Database)
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      PMA_HOST: db_mysql
+      MYSQL_ROOT_PASSWORD: password123
+    depends_on:
+      - db_mysql
+
+# Volume untuk menyimpan data database agar tidak hilang saat restart
+volumes:
+  mysql_gizi_data:
