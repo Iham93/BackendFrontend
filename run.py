@@ -1,12 +1,13 @@
-# backend101/run.py
+# run.py
 from app import create_app
+from flask import Flask
 
 app = create_app()
 
-# TAMBAHAN: Agar localhost:5000 tidak 404 Not Found
 @app.route('/')
 def home():
-    return "<h1>Backend GiziLens Berjalan! 🚀</h1><p>Silakan akses Frontend di port 3000.</p>"
+    return "<h1>Backend GiziLens Berjalan! 🚀</h1>"
 
 if __name__ == "__main__":
-    app.run(debug=True, host='0.0.0.0')
+    # Host 0.0.0.0 artinya menerima koneksi dari semua perangkat di jaringan yang sama
+    app.run(debug=True, host='0.0.0.0', port=5000)
